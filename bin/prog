@@ -1,0 +1,93 @@
+#!/usr/bin/env bash
+# prog — 面试备战进度查看 CLI
+# 用法：
+#   prog          一行简略（同 statusline）
+#   prog today    今日详细：今日考点 + 最近自评 + 下一步建议
+#   prog week     本周 7 天考点列表 + 状态
+#   prog all      全量 ~60 个考点 + 状态
+#   prog weak     当前薄弱点 Top 列表
+#   prog go       输出可粘贴到 Claude Code 的启动 prompt
+
+set -u
+PROGRESS="$HOME/.claude/skills/interview-coach/progress.md"
+WEAK="$HOME/.claude/skills/interview-coach/weak-points.md"
+STATUSLINE="$HOME/.local/bin/coach-statusline"
+
+cmd="${1:-brief}"
+
+case "$cmd" in
+  brief|"")
+    "$STATUSLINE"
+    echo
+    ;;
+
+  today)
+    echo "=== 今日 ==="
+    awk '/^## 当前焦点/{f=1; next} /^## /{f=0} f' "$PROGRESS"
+    echo "提示：在 Claude Code 输入框跑 /study 进入学习模式"
+    ;;
+
+  week)
+    echo "=== 本周考点 ==="
+    today_line=$(grep -E '^\*\*今日\*\*：Day' "$PROGRESS" | head -1)
+    current_day=$(echo "$today_line" | grep -oE 'Day ?[0-9]+' | grep -oE '[0-9]+' | head -1)
+    [ -z "$current_day" ] && current_day=0
+
+    week_start=$(( ((current_day - 1) / 7) * 7 + 1 ))
+    [ "$current_day" -eq 0 ] && week_start=1
+    week_end=$(( week_start + 6 ))
+
+    echo "Day $week_start ~ Day $week_end（当前 Day $current_day）"
+    echo
+    for d in $(seq "$week_start" "$week_end"); do
+      grep -E "^- (⬜|🔄|⚠️|✅) Day${d}-[0-9]" "$PROGRESS" || true
+    done
+    ;;
+
+  all)
+    echo "=== 全量考点 ==="
+    grep -E '^- (⬜|🔄|⚠️|✅) Day' "$PROGRESS"
+    echo
+    total=$(grep -cE '^- (⬜|🔄|⚠️|✅) Day' "$PROGRESS")
+    done_cnt=$(grep -cE '^- ✅ Day' "$PROGRESS")
+    inprog=$(grep -cE '^- 🔄 Day' "$PROGRESS")
+    weak=$(grep -cE '^- ⚠️ Day' "$PROGRESS")
+    echo "汇总：✅ $done_cnt · 🔄 $inprog · ⚠️ $weak · 总计 $total"
+    ;;
+
+  weak)
+    if [ ! -f "$WEAK" ]; then
+      echo "暂无薄弱档"
+      exit 0
+    fi
+    echo "=== 当前薄弱点 ==="
+    awk '/^## 当前 Top/{f=1; next} /^## 完整薄弱点列表/{f=0} f' "$WEAK"
+    echo
+    grep -E '^\| .* \| .* \| [0-9]+ \|' "$WEAK" | head -10
+    ;;
+
+  go)
+    cat <<'EOF'
+=== 复制下面这段到 Claude Code 输入框 ===
+
+/study
+
+（或者更具体的：）
+
+读取 ~/.claude/skills/interview-coach/SKILL.md 和 progress.md 后，告诉我今日推荐学习的 1-2 个考点，按薄弱点优先 > 大纲顺序的策略选。我有 60 分钟。
+EOF
+    ;;
+
+  *)
+    cat <<'EOF'
+用法：
+  prog          一行简略（同 Claude Code statusline）
+  prog today    今日详细：考点 + 自评 + 提示
+  prog week     本周 7 天考点列表
+  prog all      全量 ~60 个考点 + 状态汇总
+  prog weak     当前薄弱点 Top 列表
+  prog go       输出可粘贴到 Claude Code 的启动 prompt
+EOF
+    exit 1
+    ;;
+esac

@@ -1,0 +1,78 @@
+id: product-design
+name: Product Designer (UX / Interaction / Visual / System)
+description: 产品设计师方向 — 用户研究 / 交互 / 视觉 / 设计系统 / 数据驱动。
+
+typical_employers:
+  - 互联网大厂体验设计中心 / 设计语言团队
+  - 海外产品公司（Figma 生态 / SaaS / 工具型 / Fintech）
+  - 行业 SaaS B 端设计 / Design Engineering
+
+core_capabilities:
+  - 用户研究方法（定性 / 定量 / 混合）
+  - 交互设计（信息架构 / 流程 / 状态 / 动效）
+  - 视觉系统（栅格 / 字体 / 色彩 / 图标 / token）
+  - 设计系统设计与治理
+  - 数据驱动决策 + 与开发协同
+
+topic_categories:
+  - 用户研究：用户访谈 / 可用性测试 / 卡片分类 / 角色画像 / Jobs to be Done
+  - 交互设计：信息架构 / 用户旅程 / 任务流 / 状态机 / 反馈层级
+  - 视觉与品牌：色彩系统 / 字体层级 / 栅格 / 视觉重量 / Brand → Product 落地
+  - 设计系统：Atomic Design / Token 体系 / Component API / 变体治理 / 跨平台
+  - 动效设计：动效曲线 / 时长 / 动效层级 / 微交互 / Motion 含义
+  - 无障碍 / a11y：WCAG 标准 / 对比度 / 屏幕阅读 / 键盘可达 / Focus 管理
+  - 数据驱动：埋点设计 / AB 测试 / 漏斗分析 / 北极星指标 / 体验度量（SUS/NPS/HEART）
+  - 设计协作：Design Review / Critique / Spec 交付 / 设计与开发握手 / Token 落地
+  - B 端 vs C 端：复杂表格 / 表单 / Dashboard / 信息密度 / 角色权限
+  - AI 辅助设计：Figma AI / Cursor for Design / 设计稿到代码 / LLM 内容生成
+
+terminology_glossary:
+  - 信息架构 / IA / Information Architecture：内容如何组织和导航 — 触发：导航乱 / 找不到功能
+  - Jobs to be Done / JTBD：用户雇佣产品完成什么任务 — 触发：需求挖掘 / 替代竞品分析
+  - 用户旅程 / User Journey：跨触点完整体验 — 触发：跨场景 / 跨设备 / 服务设计
+  - 卡片分类 / Card Sorting：用户分组验证 IA — 触发：导航重构 / 信息归类
+  - 可用性测试 / Usability Testing：观察任务完成 — 触发：原型验证 / 减少上线后翻车
+  - Atomic Design：原子 → 分子 → 组件 → 模板 → 页面 — 触发：设计系统搭建
+  - Design Token：色 / 字 / 间距的命名变量 — 触发：跨平台 / 主题切换 / 与代码对齐
+  - 视觉层级 / Visual Hierarchy：颜色 / 大小 / 对比引导视线 — 触发：信息过载 / 关键操作埋没
+  - 8 点栅格 / 8pt Grid：以 8 为基数的间距体系 — 触发：跨设计师一致性
+  - 对比度 / Contrast Ratio：WCAG AA 4.5:1 — 触发：a11y 审查 / 老年用户
+  - 微交互 / Microinteraction：触发-规则-反馈-循环 — 触发：操作反馈 / 状态变化 / 趣味
+  - 反馈层级：toast / inline / modal / page — 触发：错误提示 / 信息打扰度
+  - Focus 管理 / Focus Management：键盘焦点流转 — 触发：弹窗 / 表单 / 无障碍
+  - 漏斗分析 / Funnel Analysis：转化路径每步留存 — 触发：转化率下降定位
+  - 北极星指标 / North Star Metric：单一最重要指标 — 触发：团队目标对齐
+  - HEART 框架：Happiness/Engagement/Adoption/Retention/Task success — 触发：体验度量
+  - NPS / Net Promoter Score：推荐净值 — 触发：用户忠诚度衡量
+  - SUS / System Usability Scale：10 题可用性量表 — 触发：跨版本对比
+  - Design Critique：结构化设计评审 — 触发：避免主观争论 / 提升团队水位
+  - 状态机 / States：empty / loading / error / success / partial — 触发：避免漏状态设计
+  - Dual Track / 双轨设计：发现轨 + 交付轨 — 触发：研发同步推进 / 减少阻塞
+
+mock_question_seeds:
+  - 你最近做的一个项目，端到端讲一下你的设计流程：从研究到上线。
+  - 你怎么验证一个设计方案？除了上线 AB，还能在哪些阶段卡点验证？
+  - 一个新功能上线，活跃没涨反而跌了，你怎么诊断是设计的问题还是别的？
+  - 给我讲一个你做过的 B 端复杂表格 / Dashboard。信息密度怎么定的？
+  - 你的设计系统是怎么搭的？token 体系跟开发怎么对齐的？变体爆炸怎么治？
+  - 你怎么做用户访谈？样本量怎么定？怎么避免引导性提问？
+  - 一个 PM 给你需求你不认同，你怎么 push back？给我一个真实例子。
+  - 你怎么做无障碍设计？你做过的项目里 a11y 落地有哪些？
+  - 你怎么衡量一个设计方案的好坏？除了主观审美还有什么客观标准？
+  - 设计师和开发协作，最常见的几个矛盾点？你怎么解？
+  - 给我讲一个微交互 / 动效你最得意的设计，背后的决策是什么？
+  - C 端和 B 端设计的核心差异？你在 B 端踩过什么 C 端思维的坑？
+  - 移动端 vs 桌面端，同一功能你怎么取舍信息密度和操作路径？
+  - AI 辅助设计你怎么用？哪些环节最有价值？哪些会被取代？
+  - 你怎么应对设计被产品 / 老板大幅修改？你的原则是什么？
+  - 你做过的最失败的一个设计是什么？复盘什么？
+  - 怎么设计一个新人友好的 onboarding？你的核心原则？
+  - 一个常用功能藏得很深，用户反馈找不到，你怎么改？除了把它前置还能怎么做？
+  - 你怎么评估一个设计系统的健康度？
+  - 你为什么转产品设计 / 想换工作？
+
+default_weekly_plan:
+  W1: 用户研究 + 交互设计基础（JTBD / IA / 旅程 / 状态机 / 反馈层级）
+  W2: 视觉系统 + 设计系统（Atomic / Token / 栅格 / 组件 API / 变体治理）
+  W3: 动效 + a11y + B/C 端差异（微交互 / WCAG / Focus / 复杂表单）
+  W4: 数据驱动 + 协作 + 终面综合（HEART / 漏斗 / Design Review / 系统设计 / 行为面）

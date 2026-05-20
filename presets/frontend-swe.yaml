@@ -1,0 +1,78 @@
+id: frontend-swe
+name: Frontend Software Engineer (React / Vue / 工程化)
+description: 前端工程师方向 — 框架原理 / 状态管理 / 性能优化 / 工程化 / 跨端 / 浏览器底层。
+
+typical_employers:
+  - 字节 / 腾讯 / 阿里 / 美团 / 京东 / Shopee 前端团队
+  - Stripe / Vercel / Linear / Notion 类海外产品公司
+  - 中小公司全栈 / 增长 / 工具型团队
+
+core_capabilities:
+  - 框架原理熟练（虚拟 DOM / Fiber / Diff / 调度）
+  - 状态管理选型与设计（Redux / Zustand / Jotai / Pinia）
+  - 性能优化（首屏 / 运行时 / 渲染瓶颈 / 内存）
+  - 工程化（构建 / monorepo / CI / lint / 测试金字塔）
+  - 浏览器底层（事件循环 / 渲染流水线 / 网络）
+
+topic_categories:
+  - JS 基础：原型链 / this / 闭包 / 事件循环 / Promise / async-await / 弱引用
+  - 框架原理：Virtual DOM / Diff / Fiber / Hooks 原理 / Vue Reactivity / Signals
+  - 状态管理：Redux 中间件 / RTK Query / Zustand / Jotai 原子化 / Pinia
+  - 性能优化：首屏（CLS/LCP/FID/INP） / 长任务拆分 / 虚拟列表 / Code splitting / Tree shaking
+  - 渲染管线：CSS 重排重绘 / 合成层 / will-change / RequestAnimationFrame / Web Animations
+  - 工程化：Webpack vs Vite vs Rspack / monorepo（pnpm/turbo/nx） / micro frontend
+  - 浏览器底层：事件循环（宏任务/微任务） / Service Worker / Web Worker / IndexedDB
+  - 类型系统：TS 高级类型 / 泛型 / 装饰器 / 类型体操实战
+  - 网络与协议：HTTP/2/3 / WebSocket / SSE / CORS / Service Worker 缓存
+  - 测试与质量：Jest / Vitest / Cypress / Playwright / RTL / 视觉回归
+  - 跨端与桌面：Electron / Tauri / RN / Flutter Web / 小程序架构
+
+terminology_glossary:
+  - 虚拟 DOM / Virtual DOM：用 JS 对象描述 UI 然后做 diff — 触发：减少真实 DOM 操作 / 跨端渲染
+  - Fiber / React Fiber：可中断的递归调度单元 — 触发：解释并发渲染 / 优先级调度
+  - Diff 算法：同层比较 + key 复用 — 触发：列表渲染 / key 选错引发错位
+  - Hooks 闭包陷阱 / Stale Closure：useEffect 拿到旧 state — 触发：依赖数组 / useRef 兜底
+  - Signals / 细粒度响应：依赖追踪到读写级 — 触发：Solid / Vue3 / Preact Signals
+  - 防抖节流 / Debounce vs Throttle：高频事件降噪 — 触发：滚动 / 输入 / resize
+  - 虚拟列表 / Windowing：只渲染可视区元素 — 触发：万行表格 / 长 feed
+  - 代码分割 / Code Splitting：路由级 / 组件级 dynamic import — 触发：首屏过大
+  - Tree Shaking：消除未引用导出 — 触发：bundle 体积分析
+  - LCP / Largest Contentful Paint：最大内容渲染时间 — 触发：首屏关键指标 / 图片优先级
+  - INP / Interaction to Next Paint：交互响应时延 — 触发：替代 FID 的新指标
+  - 长任务 / Long Task：>50ms 阻塞主线程的任务 — 触发：拆分 + scheduler.yield
+  - 合成层 / Compositing Layer：transform/opacity 走 GPU — 触发：动画提性能 / 谨防层爆炸
+  - 事件循环 / Event Loop：宏任务 + 微任务 + 渲染时机 — 触发：异步执行顺序题
+  - Service Worker：可拦截网络的离线代理 — 触发：PWA / 离线缓存策略
+  - SSR / CSR / SSG / ISR：服务端 / 客户端 / 静态生成 / 增量再生成 — 触发：选型 / SEO / TTI
+  - Monorepo / pnpm workspace：多包仓库 + 软链 — 触发：跨包复用 / 版本管理
+  - CSS-in-JS vs CSS Module vs Tailwind：样式策略权衡 — 触发：design system / 大型项目
+  - HTTP/2 多路复用：单连接并行多请求 — 触发：合并请求 vs 拆分粒度
+  - CSP / Content Security Policy：白名单脚本源 — 触发：XSS 防御
+  - Web Worker / SharedArrayBuffer：主线程外计算 — 触发：表格计算 / 视频解码 / SAB 兼容
+
+mock_question_seeds:
+  - 给我讲一下 React 的 Fiber 是什么，它解决了什么问题？concurrent mode 是怎么工作的？
+  - 你做过的最严重的一次性能优化，瓶颈在哪？你怎么定位？最后落地哪些方案？
+  - LCP 和 INP 分别测的是什么？项目里你怎么把 INP 从 300ms 降到 100ms？
+  - 长列表 10w 行，你怎么做？虚拟列表的关键参数？怎么处理动态行高？
+  - React 的 useEffect 闭包陷阱场景，给一个你踩过的例子，怎么解？
+  - 状态管理选型：Redux / Zustand / Jotai / Context，你在什么场景选哪个？为什么？
+  - 你做过的 monorepo 架构，包之间循环依赖怎么治？版本号怎么管？
+  - Webpack 和 Vite 的核心差异？你的项目从 Webpack 迁到 Vite，遇到什么坑？
+  - 浏览器渲染流水线讲一遍：从 HTML 到屏幕像素。哪些 CSS 属性会触发重排？
+  - 事件循环：宏任务、微任务、渲染时机的顺序，你给我写个 setTimeout + Promise + requestAnimationFrame 的输出顺序题。
+  - SSR 和 CSR 在什么场景选哪个？Next.js 的 App Router 和 Pages Router 区别？
+  - 你怎么设计一个跨域单点登录的前端方案？iframe / postMessage / cookie 怎么选？
+  - 大文件上传你怎么做？分片 / 断点续传 / 秒传 / 校验？
+  - 微前端方案对比：qiankun / wujie / single-spa，你的选择理由？
+  - 你怎么做前端的可观测性？错误监控 / 性能监控 / 用户行为？落地几个核心指标？
+  - TypeScript 你最常用的 5 个高级类型？写一个 DeepPartial 给我看。
+  - 设计一个无障碍（a11y）的 Modal 组件，你要考虑哪些事？
+  - 项目里你怎么做 design system？token 怎么定义？变体怎么治理？
+  - 你为什么从过去的方向转前端？或者：你为什么想换工作？
+
+default_weekly_plan:
+  W1: JS 基础 + 框架原理（原型 / 闭包 / 事件循环 / Virtual DOM / Fiber / Hooks）
+  W2: 状态管理 + 性能优化（Redux/Zustand/Signals / LCP/INP / 虚拟列表 / 长任务）
+  W3: 工程化 + 浏览器（Vite/Webpack / monorepo / 渲染管线 / SW / Web Worker）
+  W4: 类型系统 + 跨端 + 终面综合（TS / SSR / 微前端 / 系统设计 / 行为面）

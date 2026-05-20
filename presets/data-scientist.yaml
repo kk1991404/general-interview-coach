@@ -1,0 +1,78 @@
+id: data-scientist
+name: Data Scientist (因果推断 / AB / Uplift / 特征工程)
+description: 数据科学家方向 — 因果推断 / 实验设计 / Uplift 建模 / 特征工程 / 机器学习。
+
+typical_employers:
+  - 互联网大厂业务数据团队（推荐 / 广告 / 增长 / 风控）
+  - 金融 / 保险 / 出行 数据科学团队
+  - 海外 AB 平台 / 实验科学方向（Airbnb / Booking / Wayfair）
+
+core_capabilities:
+  - 实验设计与因果推断（AB / RCT / 准实验）
+  - Uplift 建模与个性化决策
+  - 特征工程 + 机器学习建模
+  - 业务问题拆解 + 指标体系
+  - 统计扎实（假设检验 / 功效 / 效应量）
+
+topic_categories:
+  - 假设检验：t 检验 / 卡方 / Mann-Whitney / 功效 / 第一类第二类错误
+  - AB 测试设计：样本量 / 显著性 / 功效 / MDE / 分流稳定性 / 多重比较
+  - 准实验 / 因果推断：DID / PSM / IV / RDD / Synthetic Control
+  - Uplift Model：S-Learner / T-Learner / X-Learner / Causal Forest / Qini 曲线
+  - 实验工程：分流 / SRM / AA 测试 / CUPED 方差缩减 / Variance Reduction
+  - 特征工程：缺失 / 异常 / 编码 / 时序特征 / 特征泄漏 / 特征重要性
+  - 机器学习：GBDT / XGBoost / 集成 / 过拟合诊断 / 模型评估 / 校准
+  - 推荐与排序：召回 / 粗排 / 精排 / 重排 / 排序指标（NDCG / AUC / GAUC）
+  - 业务建模：归因 / 流量价值模型 / LTV / Cohort 留存 / Funnel
+  - 异常与解释：模型可解释（SHAP / Permutation） / 偏差检测 / 漂移监控
+
+terminology_glossary:
+  - AB 测试 / Randomized Controlled Trial：随机化实验 — 触发：因果效应估计 / 上线决策
+  - 功效 / Statistical Power：检出真实效应的概率 — 触发：样本量计算 / MDE 设计
+  - MDE / Minimum Detectable Effect：能检出的最小效应 — 触发：实验设计 / 预算评估
+  - 第一类错误 / Type I Error：假阳性 — 触发：α 显著性水平 / 多重比较矫正
+  - SRM / Sample Ratio Mismatch：分流比例异常 — 触发：实验健康度 / 卡方检验
+  - AA 测试：相同流量对比验证系统 — 触发：分流系统校验 / 指标 baseline
+  - CUPED：用 pre-experiment 指标做方差缩减 — 触发：增强实验灵敏度
+  - DID / 双重差分 / Difference-in-Differences：处理前后 × 实验对照 — 触发：政策上线 / 不能随机化
+  - PSM / 倾向得分匹配 / Propensity Score Matching：用概率匹配同质对照组 — 触发：选择偏差治理
+  - IV / 工具变量 / Instrumental Variable：找外生变化做因果识别 — 触发：内生性 / 混杂
+  - RDD / 断点回归 / Regression Discontinuity：阈值附近近似随机 — 触发：评分制 / 资格线
+  - Synthetic Control：构造对照组的加权组合 — 触发：单一处理单元 / 城市级实验
+  - Uplift Model：估算个体处理效应 ITE — 触发：营销决策 / 个性化推送
+  - Qini / AUUC 曲线：Uplift 模型评估 — 触发：模型选优 / 投放预算分配
+  - SHAP 值 / Shapley Values：博弈论解释模型 — 触发：特征贡献 / 模型审查
+  - 特征泄漏 / Data Leakage：未来信息进训练 — 触发：线下高线上崩 / 时序拆分
+  - 类别编码：One-hot / Target / Frequency / Embedding — 触发：高基数特征 / 树模型 vs 神经网络
+  - AUC / GAUC：分类排序指标 / 按用户分组 — 触发：CTR 模型 / 不同用户分布
+  - NDCG：折损累计增益 — 触发：搜索排序 / 推荐 Top-K 评估
+  - LTV / Customer Lifetime Value：用户全周期价值 — 触发：投放 ROI / 增长策略
+  - Cohort 分析：按首次行为分组追踪 — 触发：留存衰减 / 版本对比
+
+mock_question_seeds:
+  - 你做过的最复杂一次因果推断分析，问题是什么？你用了什么方法？为什么？
+  - AB 实验显著但是上线全量后效果衰减，可能的原因列 5 个？怎么排查？
+  - 样本量怎么算？给我一个 MDE 1%、基线 10% 的二项指标，5% 显著性、80% 功效需要多少？
+  - SRM 出现了你怎么排查？是分流问题还是数据问题？
+  - 你做过 Uplift 建模吗？S/T/X-Learner 各自的偏差 / 方差权衡？Qini 怎么读？
+  - 一个推荐系统的 CTR 模型上线后线下高线上崩，你怎么定位？
+  - DID 的核心假设是什么？怎么验证 parallel trend？被破坏了怎么办？
+  - PSM 和 IV 各自适用什么场景？项目里你怎么选的？
+  - 你怎么做一个流量价值 / 归因模型？最后一次点击 vs Shapley vs Markov 你倾向哪个？
+  - 一个业务方说"我们这季度核心指标涨了 15%"，你怎么帮他做归因？
+  - LTV 模型你怎么搭？冷启动用户的 LTV 怎么估？
+  - 特征工程里你最常踩的坑是什么？给一个真实例子。
+  - GBDT 和深度模型在你项目里你怎么选？什么场景哪个更合适？
+  - 你怎么解决数据漂移 / 概念漂移问题？监控怎么搭？
+  - 类别特征基数 100 万，你怎么处理？
+  - SHAP 你在项目里用过吗？解释结果跟业务直觉不一致时你怎么办？
+  - 你做过的实验里有没有"显著但负向"的？最后怎么决策？
+  - 长期实验和短期实验如何取舍？你怎么处理 holdout 流量？
+  - 多变量实验 / MVT 多重比较问题怎么治？Bonferroni 还是 FDR？
+  - 你为什么从过去的方向转数据科学 / 想换工作？
+
+default_weekly_plan:
+  W1: 统计基础 + AB 测试（假设检验 / 功效 / MDE / SRM / CUPED / 多重比较）
+  W2: 因果推断（DID / PSM / IV / RDD / Synthetic Control / Uplift / Qini）
+  W3: 机器学习 + 特征工程（GBDT/XGB / 特征泄漏 / 编码 / 评估 / SHAP）
+  W4: 业务建模 + 推荐 + 终面综合（归因 / LTV / 推荐排序 / Cohort / 行为面）

@@ -1,0 +1,78 @@
+id: algorithm-engineer
+name: Algorithm / ML Engineer (推荐/搜索/广告/CV/NLP)
+description: 算法工程师方向 — 推荐 / 搜索 / 广告 / NLP / CV，覆盖召回 → 排序 → 重排 → 在线服务全链路 + 大模型时代必备。
+
+typical_employers:
+  - 字节 / 阿里 / 腾讯 / 美团 / 快手 / 小红书 / 拼多多 算法团队（推荐 / 搜广推 / 风控）
+  - 大模型公司：智谱 / 月之暗面 / MiniMax / 阶跃 / 百川 / DeepSeek
+  - 自动驾驶 / CV 公司：地平线 / 商汤 / 旷视 / Momenta / 蔚小理 算法团队
+
+core_capabilities:
+  - 推荐 / 搜索 / 广告 全链路建模（召回 / 粗排 / 精排 / 重排）
+  - 深度学习模型工程化（PyTorch / TF Serving / ONNX / TRT）
+  - 大模型基础（Transformer / Attention / LoRA / RLHF）
+  - 在线学习 + 实时特征 + AB 实验
+  - 论文复现 + 业务落地能力
+
+topic_categories:
+  - 召回：双塔 / DSSM / 多路召回 / 向量检索（HNSW / Faiss / ScaNN）
+  - 排序：Wide & Deep / DIN / DIEN / DCN / DeepFM / MMoE / PLE
+  - 重排：LTR / Listwise / 多样性 / DPP / 冷启动
+  - 特征工程：交叉特征 / Embedding / 时序特征 / 特征穿越
+  - 训练优化：BN/LN / Dropout / Adam / Warmup / Gradient Clipping
+  - 评估：AUC / GAUC / NDCG / Recall@K / Coverage / Diversity
+  - 大模型：Transformer / KV Cache / Flash Attention / LoRA / PEFT / RLHF / DPO
+  - 工程化：TF Serving / Triton / 量化 / 蒸馏 / ONNX / 模型压缩
+  - 在线学习：FTRL / Online GBDT / 增量训练 / 模型热更新
+  - 异常处理：冷启动 / 长尾 / 数据漂移 / 模型衰减监控
+
+terminology_glossary:
+  - 双塔模型 / Two-Tower / DSSM：User 塔 + Item 塔分离训练 — 触发：召回阶段 / 大规模候选
+  - HNSW / Hierarchical Navigable Small World：图索引向量检索 — 触发：百万级 Embedding 召回
+  - Faiss / ScaNN：向量库实现 — 触发：在线召回服务部署
+  - Wide & Deep：记忆 + 泛化 — 触发：CTR 排序基础架构
+  - DIN / Deep Interest Network：用户行为 attention — 触发：用户兴趣建模 / 长序列建模
+  - DIEN：兴趣演化网络 — 触发：用户兴趣随时间漂移建模
+  - DCN / Deep & Cross Network：自动特征交叉 — 触发：避免手工组合特征
+  - DeepFM：FM + DNN — 触发：CTR 二阶交叉 + 高阶泛化
+  - MMoE / Multi-gate MoE：多任务学习专家网络 — 触发：多目标联合建模（点击 + 时长 + 转化）
+  - PLE / Progressive Layered Extraction：MMoE 改进 — 触发：任务相关性差时 MMoE 退化
+  - LTR / Learning to Rank：排序学习 — 触发：搜索结果排序
+  - DPP / Determinantal Point Process：多样性建模 — 触发：重排去重 / Feed 流多样性
+  - GAUC：按用户分组 AUC — 触发：不同用户分布下排序质量
+  - NDCG / Normalized Discounted Cumulative Gain：折损累计增益 — 触发：Top-K 排序评估
+  - Transformer / Self-Attention：序列建模标配 — 触发：NLP / 序列推荐 / LLM 基础
+  - KV Cache：注意力键值缓存 — 触发：LLM 推理加速 / 长上下文优化
+  - Flash Attention：IO 优化的 attention 实现 — 触发：训练 / 推理显存瓶颈
+  - LoRA / Low-Rank Adaptation：低秩适配微调 — 触发：大模型高效 fine-tune
+  - RLHF / Reinforcement Learning from Human Feedback：人类反馈强化学习 — 触发：对齐 / 偏好学习
+  - DPO / Direct Preference Optimization：跳过奖励模型直接优化偏好 — 触发：RLHF 替代方案
+  - 模型蒸馏 / Knowledge Distillation：大模型教小模型 — 触发：推理成本压缩 / 端上部署
+
+mock_question_seeds:
+  - 你做过的一个推荐系统从 0 到 1 的搭建经历，召回 / 排序 / 重排怎么分层？
+  - 双塔召回为什么不能用 cross feature？怎么补救？
+  - HNSW 和 IVF 的差别？你的场景为什么选某个？参数怎么调？
+  - DIN 里 attention 是怎么算的？为什么不用 self-attention？
+  - 多目标排序 MMoE 和 PLE 的差异？什么时候 PLE 才有意义？
+  - 一个 CTR 模型线下 AUC 高 0.02，线上 CTR 反而降，怎么排查？
+  - 冷启动用户 / 物品你怎么处理？召回和排序两层各做什么？
+  - 你做过的最复杂一次特征工程，哪类特征带来了最大提升？
+  - 特征穿越发生时你怎么发现？怎么治？
+  - 模型上线 1 周后 AUC 衰减，你的诊断流程是什么？
+  - 一个负责广告 CVR 的项目，转化样本稀疏你怎么做？延迟反馈怎么处理？
+  - 你看过的最近一篇推荐 / 大模型 paper，能 30 秒讲清楚它的 contribution 吗？
+  - LoRA 和 Full Fine-tune 各自适用场景？你怎么选 rank？
+  - RLHF 整个流程讲一遍。SFT → RM → PPO，每一步可能出什么问题？
+  - DPO 为什么能跳过 reward model？训练不稳定怎么调？
+  - 大模型推理你怎么压成本？KV Cache + Flash Attention + 量化 你的优先级？
+  - 你做过的模型压缩 / 蒸馏，从多大压到多大？指标损失多少？
+  - 在线学习场景下你怎么防止模型抖动 / 过拟合最新数据？
+  - 多样性和精排相关性怎么平衡？DPP 你在项目里用过吗？参数怎么调？
+  - 你为什么想换工作 / 转算法方向？
+
+default_weekly_plan:
+  W1: 召回 + 向量检索（双塔 / DSSM / HNSW / Faiss / 冷启动召回）
+  W2: 排序模型（Wide&Deep / DIN / DCN / DeepFM / MMoE / PLE）
+  W3: 大模型基础 + 工程化（Transformer / KV Cache / LoRA / RLHF / DPO / 推理优化）
+  W4: 重排 + 评估 + 业务面（DPP / 多样性 / GAUC / NDCG / 实验设计 / 行为面）

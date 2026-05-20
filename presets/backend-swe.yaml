@@ -1,0 +1,79 @@
+id: backend-swe
+name: Backend Software Engineer (分布式 / 数据库 / 微服务)
+description: 后端工程师方向 — 分布式系统 / 数据库 / 缓存 / 消息队列 / 微服务 / 高并发。
+
+typical_employers:
+  - 大厂中后台 / 基础架构团队（字节 / 阿里 / 腾讯 / 美团）
+  - 出海 / 海外 SaaS（Shopee / TikTok / Stripe / Confluent）
+  - 金融 / 支付 / 电商核心交易团队
+
+core_capabilities:
+  - 分布式系统理论（CAP / BASE / 一致性模型）
+  - 数据库选型与调优（OLTP / OLAP / NoSQL）
+  - 高并发设计（QPS / 限流 / 降级 / 熔断）
+  - 微服务架构（服务拆分 / 服务网格 / RPC）
+  - 可观测性（日志 / 指标 / 链路追踪）
+
+topic_categories:
+  - 分布式理论：CAP / BASE / 一致性模型 / 共识算法（Paxos/Raft） / 分布式事务（2PC/TCC/Saga）
+  - 数据库 OLTP：索引 / 事务隔离级别 / MVCC / 锁（行锁/间隙锁/死锁） / 分库分表
+  - 缓存策略：Redis 数据结构 / 缓存穿透/击穿/雪崩 / 双写一致性 / 热点 key
+  - 消息队列：Kafka / RocketMQ / Pulsar / 至少一次 vs 精确一次 / 顺序消息 / 死信
+  - 微服务：服务拆分 / 服务发现 / 配置中心 / 熔断降级 / 服务网格（Istio）
+  - 高并发：限流（令牌桶/漏桶/滑动窗口） / 削峰填谷 / 异步化 / 池化
+  - 网络与 RPC：HTTP/2 / gRPC / Thrift / 长连接 / 负载均衡算法
+  - 数据一致性：最终一致性 / 强一致性 / 读写分离一致性 / 跨地域复制
+  - 可观测性：Metrics / Logs / Traces / OpenTelemetry / SLI/SLO
+  - 安全：认证授权 / OAuth2 / JWT / 越权 / SQL 注入 / 限流防刷
+  - 系统设计：发短链 / 秒杀 / Feed 流 / 消息 IM / 订单交易
+
+terminology_glossary:
+  - CAP 定理：分区时一致性与可用性二选一 — 触发：网络分区 / 跨机房选型
+  - BASE：基本可用 + 软状态 + 最终一致 — 触发：互联网业务 / 高可用优先
+  - Raft / Paxos：分布式共识 — 触发：选主 / Etcd / TiKV / 元数据强一致
+  - 两阶段提交 / 2PC：协调者 + 参与者投票 — 触发：跨库事务 / XA / 同步阻塞
+  - TCC / Saga：补偿型分布式事务 — 触发：长事务 / 跨服务 / 业务可补偿
+  - MVCC / Multi-Version Concurrency Control：多版本读写不阻塞 — 触发：InnoDB / Postgres / 一致性读
+  - 间隙锁 / Gap Lock：锁记录间隙防幻读 — 触发：RR 隔离级别 / 范围查询
+  - 缓存穿透 / Cache Penetration：查询不存在 key — 触发：恶意打不存在 ID / 布隆过滤器
+  - 缓存击穿 / Hotkey Breakdown：热 key 过期瞬间击穿到 DB — 触发：互斥锁重建 / 永不过期
+  - 缓存雪崩 / Cache Avalanche：大量 key 同时过期 — 触发：随机 TTL / 多级缓存
+  - 一致性哈希 / Consistent Hashing：节点扩缩容只迁部分 key — 触发：分布式缓存 / 虚拟节点
+  - 至少一次 / Exactly Once：消息投递语义 — 触发：消费者去重 / 幂等设计
+  - 死信队列 / DLQ：消费失败的隔离区 — 触发：投递达上限 / 后续人工或异步重试
+  - 限流算法：令牌桶 / 漏桶 / 滑窗 / 计数 — 触发：QPS 保护 / 突发流量
+  - 熔断 / Circuit Breaker：错误率达阈值切断调用 — 触发：依赖故障扩散
+  - 降级 / Graceful Degradation：保核心 sacrificing 非核心 — 触发：大促 / 故障预案
+  - 读写分离 / Read Replica：主写从读 — 触发：读多写少 / 复制延迟
+  - 分库分表 / Sharding：按 key hash 或 range 拆分 — 触发：单库瓶颈 / 路由层
+  - gRPC / Protocol Buffers：二进制 + 强类型 RPC — 触发：内部服务 / 流式
+  - OpenTelemetry / Trace ID：跨服务链路追踪 — 触发：故障定位 / 性能瓶颈
+  - SLI / SLO / SLA：可用性目标 — 触发：错误预算 / 发布管控
+
+mock_question_seeds:
+  - 你做过的项目里 QPS 最高多少？瓶颈在哪？你怎么定位和解决？
+  - 设计一个秒杀系统：限流、库存扣减、订单生成、防超卖，每一层你怎么做？
+  - 设计一个短链服务：发号、存储、跳转、过期、统计，QPS 10w，怎么扛？
+  - 你的服务现在 99 线 200ms，怎么排查从客户端到数据库每一层的耗时？
+  - MySQL 索引失效的场景列 5 个。你项目里踩过哪个？
+  - 一个慢 SQL，你拿到 EXPLAIN 怎么分析？type / key / rows / Extra 都看什么？
+  - Redis 缓存穿透 / 击穿 / 雪崩，分别是什么？你项目里怎么防的？
+  - Kafka 怎么保证消息不丢？至少一次 vs 精确一次的实现机制？消费者去重怎么做？
+  - 分布式事务你用过哪些方案？项目里为什么选 Saga 不选 2PC？
+  - 设计一个 IM 系统：在线状态、消息投递、群消息扩散、离线消息，你的架构？
+  - 微服务拆分粒度怎么定？你做过的一次拆分或者合并，决策依据是什么？
+  - 一致性 hash 是为了解决什么问题？虚拟节点的作用？你怎么处理热点？
+  - 限流：令牌桶和漏桶的区别？滑动窗口怎么实现？你项目里限流粒度是怎么定的？
+  - 数据库锁：行锁、间隙锁、表锁的触发条件？你怎么排查过死锁？
+  - 跨机房双活，写冲突怎么处理？最终一致性怎么保证？
+  - JWT vs Session，你选哪个？JWT 怎么做注销？
+  - 系统出现 OOM 你怎么定位？JVM / Go GC 你怎么调？
+  - 数据库百万行表加索引，怎么做才不影响线上？
+  - 你怎么设计可观测性？SLI 怎么定？错误预算怎么用？
+  - 你为什么从过去的方向转后端 / 想换工作？
+
+default_weekly_plan:
+  W1: 分布式理论 + 数据库（CAP/Raft/2PC/索引/MVCC/锁/分库分表）
+  W2: 缓存 + 消息队列 + 一致性（Redis/Kafka/RocketMQ/缓存三剑客/最终一致性）
+  W3: 微服务 + 高并发 + RPC（拆分/限流/熔断/服务网格/gRPC/网络）
+  W4: 可观测性 + 安全 + 系统设计综合（OTEL/SLO/认证/秒杀/短链/IM/价值观）

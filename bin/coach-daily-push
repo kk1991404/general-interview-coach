@@ -1,0 +1,61 @@
+#!/usr/bin/env bash
+# coach-daily-push — 每日 9 点读 progress.md 推送今日学习推荐到微信
+# launchd 调用
+
+set -u
+PROGRESS="$HOME/.claude/skills/interview-coach/progress.md"
+WEAK="$HOME/.claude/skills/interview-coach/weak-points.md"
+NOTIFY="$HOME/.local/bin/coach-notify"
+
+[ ! -f "$PROGRESS" ] && exit 0
+[ ! -x "$NOTIFY" ] && exit 0
+
+today=$(date +%Y-%m-%d)
+
+# 取当前 Day
+current_day=$(awk '/^\*\*今日\*\*：/{sub(/^\*\*今日\*\*：/,""); print; exit}' "$PROGRESS")
+[ -z "$current_day" ] && current_day="Day 0（未开始）"
+
+# 总进度
+total=$(awk '/^- (⬜|🔄|⚠️|✅) Day/{c++} END{print c+0}' "$PROGRESS")
+done_cnt=$(awk '/^- ✅ Day/{c++} END{print c+0}' "$PROGRESS")
+weak_cnt=$(awk '/^- ⚠️ Day/{c++} END{print c+0}' "$PROGRESS")
+
+# 薄弱 Top 3
+weak_top=""
+if [ -f "$WEAK" ]; then
+  weak_top=$(grep -E '^\| .* \| .* \| [0-9]+ \|' "$WEAK" | head -3 | awk -F'|' '{print "- "$2}' | sed 's/^ //;s/ $//')
+fi
+
+# 今日推荐：薄弱 Top 1 > 当前 Day 第一个未完成考点
+recommend=""
+if [ -n "$weak_top" ]; then
+  recommend=$(echo "$weak_top" | head -1 | sed 's/^- //')
+fi
+if [ -z "$recommend" ]; then
+  recommend=$(grep -E '^- (⬜|🔄) Day' "$PROGRESS" | head -1 | awk -F' \\| ' '{sub(/^- (⬜|🔄|⚠️|✅) /,"",$1); print $1" · "$2}')
+fi
+[ -z "$recommend" ] && recommend="（全部完成或未初始化）"
+
+title="📚 ${today} 学习推荐：${recommend}"
+
+desp=$(cat <<EOF
+**今日**：${current_day}
+**推荐考点**：${recommend}
+
+---
+
+**总览**
+- ✅ 已掌握：${done_cnt}/${total}
+- ⚠️ 薄弱：${weak_cnt}
+
+**Top 3 薄弱**
+${weak_top:-（暂无）}
+
+---
+
+打开 Claude Code 跑 \`/study\` 开始今天的学习。
+EOF
+)
+
+"$NOTIFY" "$title" "$desp"

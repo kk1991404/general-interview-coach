@@ -1,0 +1,148 @@
+#!/usr/bin/env bash
+# dict — macOS Sonoma 听写 / 录音转写一体化 CLI
+# 用法：
+#   dict             启动系统听写（前提：已配置单键快捷键，默认 F5）
+#   dict setup       一键打开听写设置 + 配置教程
+#   dict record [N]  用 sox + whisper.cpp 录音 N 秒（默认 15）并转写到剪贴板
+#   dict status      检查依赖与配置状态
+
+set -euo pipefail
+
+# 默认听写快捷键 = 双击 Control（macOS Sonoma 默认）
+# 可改：DICT_TRIGGER=single + DICT_KEYCODE=<num>  → 用单键触发
+# keycode 参考：F5=96, F4=118, F12=111, 右 Cmd=54
+DICT_TRIGGER="${DICT_TRIGGER:-double-ctrl}"
+DICT_KEYCODE="${DICT_KEYCODE:-96}"
+
+cmd="${1:-trigger}"
+
+case "$cmd" in
+  trigger|"")
+    if [ "$DICT_TRIGGER" = "double-ctrl" ]; then
+      echo "[dict] 1 秒后双击 Control 触发听写..."
+      sleep 1
+      osascript -e 'tell application "System Events" to key code 59' \
+                -e 'delay 0.08' \
+                -e 'tell application "System Events" to key code 59'
+    else
+      echo "[dict] 1 秒后触发听写快捷键 (keycode=$DICT_KEYCODE)..."
+      sleep 1
+      osascript -e "tell application \"System Events\" to key code $DICT_KEYCODE"
+    fi
+    ;;
+
+  setup)
+    cat <<'EOF'
+=== macOS Sonoma 14 听写配置指南 ===
+
+第 1 步：打开「键盘」设置
+  我现在自动打开给你 →
+EOF
+    open "x-apple.systempreferences:com.apple.preference.keyboard"
+    cat <<'EOF'
+
+第 2 步：在打开的「键盘」面板找到「听写」(Dictation) 区域
+  - 打开 [Dictation] 开关（首次会下载 80MB 离线模型，可能耗时 30 秒）
+  - 点击 [Shortcut] 旁的下拉菜单 → 选 [Customize...]
+  - 按一下你想用的键 → 推荐设为 F5（单键最方便）
+  - 关闭面板
+
+第 3 步：测试
+  - 在 Claude Code 输入框点一下（确保光标在输入框）
+  - 按 F5 → 屏幕底部出现麦克风图标
+  - 说话 → 文字自动打到输入框
+  - 再按一次 F5 / 按 Enter 结束听写
+
+注意事项：
+  - 中文听写：在听写面板点击 [Language] 加上「中文 普通话」
+  - 离线优先：勾选 [Use Enhanced Dictation] 或类似选项
+  - 如果 F5 被其他 App 占用，可改用 [右 ⌘] 或 [Fn 双击]
+  - 若改了快捷键，更新 dict 脚本：
+      export DICT_KEYCODE=<新的 keycode>
+      （F5=96, F4=118, F12=111, 右 Cmd=54）
+
+完成后跑：dict status  检查是否就绪
+EOF
+    ;;
+
+  status)
+    echo "=== dict 状态检查 ==="
+    echo
+    if [ "$DICT_TRIGGER" = "double-ctrl" ]; then
+      echo "当前听写触发方式：双击 Control（macOS Sonoma 默认）"
+    else
+      echo "当前听写触发方式：单键 keycode=$DICT_KEYCODE"
+    fi
+    echo
+    echo "依赖检查："
+    for tool in osascript open sox whisper-cpp pbcopy; do
+      if command -v "$tool" >/dev/null 2>&1; then
+        echo "  ✓ $tool"
+      else
+        case "$tool" in
+          sox)         echo "  ✗ $tool        （dict record 需要：brew install sox）" ;;
+          whisper-cpp) echo "  ✗ $tool（dict record 需要：brew install whisper-cpp + 下载模型）" ;;
+          *)           echo "  ✗ $tool" ;;
+        esac
+      fi
+    done
+    echo
+    echo "权限检查："
+    echo "  Terminal 需要「辅助功能」权限才能用 osascript 模拟按键"
+    echo "  路径：System Settings → Privacy & Security → Accessibility → 勾上 Terminal"
+    ;;
+
+  record)
+    secs="${2:-15}"
+    out="/tmp/dict-$$.wav"
+    txt="/tmp/dict-$$.txt"
+
+    if ! command -v sox >/dev/null; then
+      echo "需要先装 sox：HOMEBREW_NO_AUTO_UPDATE=1 brew install sox"
+      exit 1
+    fi
+    if ! command -v whisper-cpp >/dev/null; then
+      echo "需要先装 whisper-cpp：HOMEBREW_NO_AUTO_UPDATE=1 brew install whisper-cpp"
+      echo "然后下载模型："
+      echo "  mkdir -p ~/whisper-models && cd ~/whisper-models"
+      echo "  curl -L -o ggml-base.bin https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-base.bin"
+      exit 1
+    fi
+
+    model="${WHISPER_MODEL:-$HOME/whisper-models/ggml-base.bin}"
+    if [ ! -f "$model" ]; then
+      echo "未找到模型文件 $model"
+      echo "请下载：mkdir -p ~/whisper-models && curl -L -o $model https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-base.bin"
+      exit 1
+    fi
+
+    echo "[dict] 录音 $secs 秒 → $out"
+    echo "[dict] 开始说话..."
+    sox -q -d -r 16000 -c 1 "$out" trim 0 "$secs"
+    echo "[dict] 转写中..."
+    whisper-cpp -f "$out" -m "$model" -l auto -nt -otxt -of "${txt%.txt}" >/dev/null 2>&1
+    if [ -f "$txt" ]; then
+      text=$(cat "$txt")
+      echo "$text" | pbcopy
+      echo "[dict] 已复制到剪贴板："
+      echo "---"
+      echo "$text"
+      echo "---"
+      rm -f "$out" "$txt"
+    else
+      echo "[dict] 转写失败"
+      exit 1
+    fi
+    ;;
+
+  *)
+    cat <<'EOF'
+用法：
+  dict             启动系统听写（要先 dict setup 配置好快捷键）
+  dict setup       一键打开听写设置 + 教程
+  dict record [N]  录音 N 秒并用 whisper 转写到剪贴板（默认 15 秒）
+  dict status      检查依赖与配置
+EOF
+    exit 1
+    ;;
+esac

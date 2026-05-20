@@ -1,0 +1,77 @@
+id: ai-pm
+name: AI Product Manager (LLM / Agent / MAAS)
+description: 大模型策略 / Agent 架构 / 业务+AI 方向产品经理。考察意图识别、上下文、记忆、工具调用、评测、对齐、Agent 架构。
+
+typical_employers:
+  - 字节豆包 / 阿里通义 / 腾讯元宝 / Kimi / 智谱 / MiniMax / 百度文心
+  - MAAS 平台：Coze / 百炼 / Dify / 元器 / 扣子空间
+  - 行业 SaaS AI 落地团队
+
+core_capabilities:
+  - 用「指标 + 数据 + AB」驱动模型/产品迭代
+  - Badcase 拆解到模型层 / 数据层 / 产品层
+  - 评测体系设计 + 标注体系治理
+  - 端到端 Agent 架构 + 工程权衡（latency / cost / accuracy）
+  - 对齐与安全（RLHF / DPO / Constitutional AI / 拒答）
+
+topic_categories:
+  - 意图理解：意图分类法 / 冷启动 / 长尾意图 / 意图漂移 / 多意图 / Slot Filling
+  - 上下文管理：滑动窗口 / Token 预算 / 摘要压缩 / 截断策略 / Progressive Disclosure / Lost in the middle
+  - 记忆系统：短期 vs 长期 / 向量库 / KV / 召回策略 / 记忆冲突 / MemGPT / Mem0 / Letta
+  - 工具调用：Function Calling / Tool Selection / 工具描述设计 / 工具图召回 / 串行 vs 并行
+  - Planning：ReAct / Plan-and-Solve / Tree of Thoughts / Reflection / 任务分解粒度
+  - 评测对齐：离线 eval / 在线 AB / LLM-as-Judge / Trace-level Eval / SFT / RLHF / DPO / RLAIF
+  - RAG 与幻觉：召回（向量/BM25/混合） / Reranker / Citation / Self-consistency / 拒答
+  - 多 Agent 与工程：Supervisor / Hierarchical / Swarm / MCP / 错误恢复 / 流式 / 成本路由
+  - 数据科学补强：AB 测试 / 因果推断（DID/PSM/IV）/ Uplift Model
+
+terminology_glossary:
+  - 渐进式披露 / Progressive Disclosure / JIT Context Injection：按需把信息分阶段给模型 — 触发：上下文超 token 预算 / 工具描述太长
+  - 槽位填充 / Slot Filling：多轮对话中补齐执行任务所需参数 — 触发：意图已识别但参数缺失
+  - 意图漂移 / Intent Drift：多轮过程中用户真实意图悄悄变化 — 触发：长会话 / 话题切换
+  - 长尾意图 / Long-tail Intent：低频但累计占比高的非主流意图 — 触发：冷启动 / 兜底策略设计
+  - ReAct / Reason + Act：Thought→Action→Observation 循环 — 触发：动态选工具完成多步任务
+  - Plan-and-Solve：先全局规划再分步执行 — 触发：流程相对固定 / 减少 token 消耗
+  - Function Calling：让 LLM 输出结构化工具调用 — 触发：工具数量 ≤ 30 / 参数 schema 清晰
+  - Tool Selection / 工具召回：工具多到塞不进 prompt 时先做向量召回 Top-K — 触发：工具库 > 30
+  - 滑动窗口 / Sliding Window：只保留最近 N 轮历史 — 触发：上下文超出但允许丢早期
+  - 摘要压缩 / Summarization：把早期历史压成摘要 — 触发：长会话 / 角色记忆需要保留
+  - Lost in the middle：长上下文中间信息被忽略 — 触发：64k+ 上下文 / 重要信息排序策略
+  - LLM-as-Judge：用强模型给弱模型输出打分 — 触发：人工标注成本太高 / 快速迭代
+  - Trace-level Evaluation：评测看完整调用轨迹而非单步输出 — 触发：Agent 端到端正确率诊断
+  - RLHF / DPO：基于人类反馈对齐（强化 vs 直接偏好优化） — 触发：拒答 / 安全 / 风格对齐
+  - RAG / Retrieval-Augmented Generation：检索 + 生成 — 触发：知识时效 / 私有数据 / 引用要求
+  - Reranker / Cross-Encoder：粗排后用更慢的模型精排 — 触发：召回多 / 精度要求高
+  - Self-consistency：采样多次投票决定答案 — 触发：数学 / 逻辑题 / 容忍 latency 翻倍
+  - MCP / Model Context Protocol：跨 Agent / 工具的统一上下文协议 — 触发：多客户端 / 多 Agent
+  - Supervisor 编排：主 Agent 分派子 Agent — 触发：多 Agent 协作 / 任务分类清晰
+  - KV Cache：推理阶段缓存注意力中间结果 — 触发：长 prompt / 多轮 / 降本
+  - Uplift Model：估算"做处理"vs"不做"的增量效应 — 触发：营销策略 / 个性化 / 因果决策
+
+mock_question_seeds:
+  - 介绍下你做过的 Agent 架构，从用户输入到结果返回每一层做了什么？为什么这样分层？
+  - 你的上下文管理具体怎么实现？为什么不直接把完整 schema 给模型？
+  - 你的工具/技能注册中心，工具数量到 30+ 后，怎么做能力召回？
+  - 你的全层级评测体系，每一层的评测信号怎么传递？怎么避免局部最优？
+  - 多轮对话中，用户突然话题切换，你怎么管理上下文？什么时候清空？什么时候压缩？
+  - 如果用户问的问题需要调 5 个工具，你是 ReAct 还是 Plan-and-Solve？为什么？
+  - 长期记忆和短期记忆，你怎么设计写入和召回逻辑？谁来决定写什么？
+  - 一个 Agent 任务跑了 30 秒还没返回，你产品上怎么设计用户体验？
+  - 多个 Agent 协作，怎么避免无限循环或互相等待？
+  - 如果让你做一个意图识别体系冷启动，你怎么定义意图、用多少样本、怎么评测？
+  - 一个新功能上线，离线 eval 涨了 5pt，在线 AB 没有显著变化，你怎么定位？
+  - 模型的"采纳率"和"满意度"哪个更重要？什么时候用哪个？
+  - 用户反馈"回答太啰嗦"，你怎么拆这个问题？走数据 / 模型 / 产品哪条线？
+  - 你怎么治理 LLM 幻觉？从根因到缓解列 3-5 个杠杆。
+  - SFT、RLHF、DPO 适用场景的区别？你在项目里选了哪个为什么？
+  - 自训模型 vs 调 API，什么时候选哪个？怎么算 ROI？
+  - LLM-as-Judge 你信任吗？它的偏差在哪？你怎么校准？
+  - RAG 召回 + 精排，你做过怎样的工程权衡？引用归因怎么做？
+  - 长上下文模型出来后，RAG 还有必要吗？你的观点？
+  - 你为什么从过去的方向转 AI 产品？
+
+default_weekly_plan:
+  W1: Agent 架构核心（意图 / 上下文 / 记忆 / 工具调用 / Planning / MCP）
+  W2: 大模型策略产品（评测 / Badcase / 数据飞轮 / RAG / 幻觉 / 对齐 / 指标体系）
+  W3: 多 Agent 与工程权衡（编排 / 长任务 / 成本 / 流式 / 安全 / 低代码平台 / Trace Eval）
+  W4: 数据科学补强 + 终面综合（AB / 因果 / 推理优化 / 行业动态 / 架构题 / 业务题 / 价值观）

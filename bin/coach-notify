@@ -1,0 +1,37 @@
+#!/usr/bin/env bash
+# coach-notify — 通过 Server酱 推送微信通知
+# 用法：coach-notify "标题" "正文（支持 markdown）"
+#
+# 降级行为：.env 不存在或缺 SCT_SENDKEY 时静默退出（exit 0），
+# 这样 SKILL.md 里的脚本可以无脑调用而不报错。
+
+set -u
+ENV_FILE="$HOME/.claude/skills/interview-coach/.env"
+
+if [ ! -f "$ENV_FILE" ]; then
+  # 静默降级：用户没配 Server酱
+  exit 0
+fi
+
+# shellcheck disable=SC1090
+source "$ENV_FILE"
+
+if [ -z "${SCT_SENDKEY:-}" ]; then
+  # 静默降级
+  exit 0
+fi
+
+title="${1:-面试教练提醒}"
+desp="${2:-(无正文)}"
+
+response=$(curl -sS -X POST "https://sctapi.ftqq.com/${SCT_SENDKEY}.send" \
+  --data-urlencode "title=${title}" \
+  --data-urlencode "desp=${desp}")
+
+# 简单解析返回
+if echo "$response" | grep -q '"code":0'; then
+  echo "✅ 已推送：$title"
+else
+  echo "❌ 推送失败：$response" >&2
+  exit 1
+fi

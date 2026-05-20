@@ -1,0 +1,37 @@
+#!/usr/bin/env bash
+# coach-statusline — Claude Code 状态栏脚本
+# 输出一行：当前进度 + 当前考点 + 自评 + 快捷指令提示
+# 性能：必须 < 200ms（Claude Code 每 300ms 刷一次）
+
+set -u
+PROGRESS_FILE="$HOME/.claude/skills/interview-coach/progress.md"
+WEAK_FILE="$HOME/.claude/skills/interview-coach/weak-points.md"
+
+if [ ! -f "$PROGRESS_FILE" ]; then
+  echo "📚 面试教练未初始化 · 跑 /setup 开始"
+  exit 0
+fi
+
+# 解析"当前焦点"区块
+today_day=$(awk '/^\*\*今日\*\*：/{sub(/^\*\*今日\*\*：/,""); print; exit}' "$PROGRESS_FILE")
+today_topic=$(awk '/^\*\*今日考点\*\*：/{sub(/^\*\*今日考点\*\*：/,""); print; exit}' "$PROGRESS_FILE")
+last_score=$(awk '/^\*\*最近自评\*\*：/{sub(/^\*\*最近自评\*\*：/,""); print; exit}' "$PROGRESS_FILE")
+
+# 统计已完成考点 / 总数
+total=$(awk '/^- (⬜|🔄|⚠️|✅) Day/{c++} END{print c+0}' "$PROGRESS_FILE")
+done_cnt=$(awk '/^- ✅ Day/{c++} END{print c+0}' "$PROGRESS_FILE")
+inprog=$(awk '/^- 🔄 Day/{c++} END{print c+0}' "$PROGRESS_FILE")
+
+# 薄弱点数
+weak_cnt=0
+if [ -f "$WEAK_FILE" ]; then
+  weak_cnt=$(awk '/^\| .* \| .* \| [0-9]+ \|/{c++} END{print c+0}' "$WEAK_FILE")
+fi
+
+# 缺省值
+[ -z "$today_day" ] && today_day="Day 0（未开始）"
+[ -z "$today_topic" ] && today_topic="—"
+[ -z "$last_score" ] && last_score="—"
+
+printf "📚 %s · %s · 自评 %s · 完成 %d/%d · 薄弱 %d | /study /mock /live /debrief /progress" \
+  "$today_day" "$today_topic" "$last_score" "$done_cnt" "$total" "$weak_cnt"
